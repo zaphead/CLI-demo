@@ -1,0 +1,394 @@
+.viewport {
+  position: relative;
+  min-height: 100vh;
+  padding: 32px;
+  overflow: hidden;
+}
+
+.chrome {
+  position: absolute;
+  inset: 16px;
+  border: 1px solid rgba(124, 242, 255, 0.12);
+  pointer-events: none;
+}
+
+.chrome::before,
+.chrome::after {
+  content: "";
+  position: absolute;
+  width: 140px;
+  height: 140px;
+  border: 1px solid rgba(124, 242, 255, 0.18);
+}
+
+.chrome::before {
+  top: -1px;
+  left: -1px;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.chrome::after {
+  right: -1px;
+  bottom: -1px;
+  border-left: 0;
+  border-top: 0;
+}
+
+.shell {
+  position: relative;
+  z-index: 1;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 30px;
+  border: 1px solid var(--line);
+  background:
+    linear-gradient(135deg, rgba(52, 182, 255, 0.08), transparent 35%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 45%),
+    var(--panel);
+  backdrop-filter: blur(18px);
+  box-shadow: var(--shadow);
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  gap: 24px;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.kicker,
+.panelCode,
+.readoutLabel,
+.phaseLabel,
+.metricCard span,
+.scoreCard span,
+.sectorLabel {
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.title,
+.panelHeader h2,
+.phaseValue,
+.metricCard strong,
+.scoreCard strong,
+.cellValue {
+  font-family: var(--font-display), sans-serif;
+}
+
+.kicker {
+  margin: 0 0 10px;
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(2.6rem, 7vw, 5.8rem);
+  line-height: 0.95;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  max-width: 8ch;
+}
+
+.headerReadout {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(120px, 1fr));
+  gap: 12px;
+  min-width: min(100%, 320px);
+}
+
+.headerReadout > div,
+.metricCard,
+.scoreCard {
+  padding: 14px 16px;
+  border: 1px solid rgba(124, 242, 255, 0.16);
+  background: linear-gradient(180deg, rgba(124, 242, 255, 0.05), rgba(255, 255, 255, 0.02));
+}
+
+.headerReadout strong,
+.metricCard strong,
+.scoreCard strong {
+  display: block;
+  margin-top: 8px;
+  font-size: 1.4rem;
+}
+
+.heroPanel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(300px, 1fr);
+  gap: 18px;
+  margin-bottom: 24px;
+}
+
+.phaseBlock,
+.boardPanel,
+.sidePanel {
+  border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(9, 19, 24, 0.92), rgba(6, 12, 16, 0.86));
+}
+
+.phaseBlock {
+  position: relative;
+  padding: 24px;
+  overflow: hidden;
+}
+
+.phaseBlock::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+}
+
+.phaseLabel {
+  display: block;
+  margin-bottom: 10px;
+}
+
+.phaseValue {
+  margin: 0;
+  max-width: 20ch;
+  font-size: clamp(1.4rem, 2.6vw, 2.1rem);
+  line-height: 1.08;
+}
+
+.metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(320px, 420px);
+  gap: 24px;
+}
+
+.boardPanel,
+.sidePanel {
+  padding: 20px;
+}
+
+.panelHeader {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: baseline;
+  margin-bottom: 18px;
+}
+
+.panelHeader h2 {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 1.08rem;
+}
+
+.board {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.cell {
+  position: relative;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  border: 1px solid rgba(124, 242, 255, 0.2);
+  background:
+    linear-gradient(180deg, rgba(124, 242, 255, 0.08), rgba(255, 255, 255, 0.01)),
+    rgba(4, 10, 13, 0.88);
+  color: var(--text);
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    box-shadow 180ms ease,
+    background 180ms ease;
+}
+
+.cell:hover {
+  transform: translateY(-3px);
+  border-color: var(--line-strong);
+  box-shadow: 0 12px 32px rgba(52, 182, 255, 0.12);
+}
+
+.cell:disabled {
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.sectorLabel {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+}
+
+.cellValue {
+  font-size: clamp(2.8rem, 7vw, 4.8rem);
+  line-height: 1;
+  letter-spacing: 0.08em;
+}
+
+.cellX .cellValue {
+  color: var(--cyan);
+  text-shadow: 0 0 18px rgba(124, 242, 255, 0.35);
+}
+
+.cellO .cellValue {
+  color: var(--amber);
+  text-shadow: 0 0 18px rgba(255, 138, 61, 0.3);
+}
+
+.cellWinning {
+  border-color: rgba(135, 255, 167, 0.7);
+  box-shadow:
+    inset 0 0 0 1px rgba(135, 255, 167, 0.25),
+    0 0 34px rgba(135, 255, 167, 0.16);
+}
+
+.boardFooter {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.primaryButton,
+.ghostButton {
+  flex: 1;
+  min-height: 52px;
+  border: 1px solid transparent;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  font-size: 0.78rem;
+  cursor: pointer;
+  transition:
+    transform 180ms ease,
+    border-color 180ms ease,
+    background 180ms ease;
+}
+
+.primaryButton {
+  color: #031014;
+  background: linear-gradient(135deg, var(--cyan), var(--cyan-strong));
+  box-shadow: 0 10px 26px rgba(52, 182, 255, 0.18);
+}
+
+.ghostButton {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.02);
+  border-color: rgba(124, 242, 255, 0.16);
+}
+
+.primaryButton:hover,
+.ghostButton:hover {
+  transform: translateY(-2px);
+}
+
+.sidebar {
+  display: grid;
+  gap: 18px;
+}
+
+.scoreGrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.scoreCard strong {
+  font-size: 2rem;
+}
+
+.logList {
+  display: grid;
+  gap: 10px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+
+.logList li {
+  position: relative;
+  padding-left: 18px;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.logList li::before {
+  content: "";
+  position: absolute;
+  top: 0.65em;
+  left: 0;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--cyan), var(--amber));
+  box-shadow: 0 0 12px rgba(124, 242, 255, 0.4);
+}
+
+.rules {
+  display: grid;
+  gap: 10px;
+}
+
+.rules p {
+  margin: 0;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+@media (max-width: 1024px) {
+  .heroPanel,
+  .layout {
+    grid-template-columns: 1fr;
+  }
+
+  .title {
+    max-width: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .viewport {
+    padding: 16px;
+  }
+
+  .shell {
+    padding: 20px;
+  }
+
+  .header {
+    grid-template-columns: 1fr;
+    display: grid;
+  }
+
+  .headerReadout,
+  .metrics,
+  .scoreGrid,
+  .boardFooter {
+    grid-template-columns: 1fr;
+  }
+
+  .headerReadout,
+  .metrics,
+  .scoreGrid {
+    display: grid;
+  }
+
+  .boardFooter {
+    display: grid;
+  }
+
+  .panelHeader {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
