@@ -8,7 +8,7 @@
 .chrome {
   position: absolute;
   inset: 16px;
-  border: 1px solid rgba(124, 242, 255, 0.12);
+  border: 1px solid rgba(255, 154, 61, 0.12);
   pointer-events: none;
 }
 
@@ -18,7 +18,7 @@
   position: absolute;
   width: 140px;
   height: 140px;
-  border: 1px solid rgba(124, 242, 255, 0.18);
+  border: 1px solid rgba(255, 154, 61, 0.18);
 }
 
 .chrome::before {
@@ -43,7 +43,7 @@
   padding: 30px;
   border: 1px solid var(--line);
   background:
-    linear-gradient(135deg, rgba(52, 182, 255, 0.08), transparent 35%),
+    linear-gradient(135deg, rgba(255, 106, 31, 0.08), transparent 35%),
     linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 45%),
     var(--panel);
   backdrop-filter: blur(18px);
@@ -104,8 +104,8 @@
 .metricCard,
 .scoreCard {
   padding: 14px 16px;
-  border: 1px solid rgba(124, 242, 255, 0.16);
-  background: linear-gradient(180deg, rgba(124, 242, 255, 0.05), rgba(255, 255, 255, 0.02));
+  border: 1px solid rgba(255, 154, 61, 0.16);
+  background: linear-gradient(180deg, rgba(255, 154, 61, 0.05), rgba(255, 255, 255, 0.02));
 }
 
 .headerReadout strong,
@@ -200,9 +200,9 @@
   display: grid;
   place-items: center;
   padding: 18px;
-  border: 1px solid rgba(124, 242, 255, 0.2);
+  border: 1px solid rgba(255, 154, 61, 0.22);
   background:
-    linear-gradient(180deg, rgba(124, 242, 255, 0.08), rgba(255, 255, 255, 0.01)),
+    linear-gradient(180deg, rgba(255, 154, 61, 0.08), rgba(255, 255, 255, 0.01)),
     rgba(4, 10, 13, 0.88);
   color: var(--text);
   cursor: pointer;
@@ -216,7 +216,7 @@
 .cell:hover {
   transform: translateY(-3px);
   border-color: var(--line-strong);
-  box-shadow: 0 12px 32px rgba(52, 182, 255, 0.12);
+  box-shadow: 0 12px 32px rgba(255, 106, 31, 0.14);
 }
 
 .cell:disabled {
@@ -238,20 +238,20 @@
 }
 
 .cellX .cellValue {
-  color: var(--cyan);
-  text-shadow: 0 0 18px rgba(124, 242, 255, 0.35);
+  color: #ffe1b3;
+  text-shadow: 0 0 18px rgba(255, 191, 94, 0.35);
 }
 
 .cellO .cellValue {
-  color: var(--amber);
-  text-shadow: 0 0 18px rgba(255, 138, 61, 0.3);
+  color: var(--cyan);
+  text-shadow: 0 0 18px rgba(255, 106, 31, 0.32);
 }
 
 .cellWinning {
-  border-color: rgba(135, 255, 167, 0.7);
+  border-color: rgba(255, 208, 137, 0.75);
   box-shadow:
-    inset 0 0 0 1px rgba(135, 255, 167, 0.25),
-    0 0 34px rgba(135, 255, 167, 0.16);
+    inset 0 0 0 1px rgba(255, 208, 137, 0.28),
+    0 0 34px rgba(255, 154, 61, 0.18);
 }
 
 .boardFooter {
@@ -278,13 +278,13 @@
 .primaryButton {
   color: #031014;
   background: linear-gradient(135deg, var(--cyan), var(--cyan-strong));
-  box-shadow: 0 10px 26px rgba(52, 182, 255, 0.18);
+  box-shadow: 0 10px 26px rgba(255, 106, 31, 0.2);
 }
 
 .ghostButton {
   color: var(--text);
   background: rgba(255, 255, 255, 0.02);
-  border-color: rgba(124, 242, 255, 0.16);
+  border-color: rgba(255, 154, 61, 0.18);
 }
 
 .primaryButton:hover,
@@ -331,7 +331,7 @@
   height: 8px;
   border-radius: 50%;
   background: linear-gradient(135deg, var(--cyan), var(--amber));
-  box-shadow: 0 0 12px rgba(124, 242, 255, 0.4);
+  box-shadow: 0 0 12px rgba(255, 154, 61, 0.38);
 }
 
 .rules {

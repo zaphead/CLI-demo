@@ -4,17 +4,17 @@
   --bg-elevated: rgba(9, 19, 24, 0.72);
   --panel: rgba(7, 14, 18, 0.86);
   --panel-strong: rgba(12, 24, 31, 0.94);
-  --line: rgba(124, 242, 255, 0.28);
-  --line-strong: rgba(124, 242, 255, 0.6);
-  --text: #d9f8ff;
-  --muted: #86adb6;
-  --cyan: #7cf2ff;
-  --cyan-strong: #34b6ff;
-  --amber: #ffc96b;
-  --amber-strong: #ff8a3d;
+  --line: rgba(255, 154, 61, 0.3);
+  --line-strong: rgba(255, 154, 61, 0.68);
+  --text: #fff0de;
+  --muted: #c7a58a;
+  --cyan: #ff9a3d;
+  --cyan-strong: #ff6a1f;
+  --amber: #ffd7a1;
+  --amber-strong: #ffb45c;
   --danger: #ff6f77;
-  --success: #87ffa7;
-  --shadow: 0 0 48px rgba(52, 182, 255, 0.16);
+  --success: #ffd089;
+  --shadow: 0 0 48px rgba(255, 106, 31, 0.18);
 }
 
 * {
@@ -31,9 +31,9 @@ body {
   font-family: var(--font-mono), monospace;
   color: var(--text);
   background:
-    radial-gradient(circle at top left, rgba(52, 182, 255, 0.2), transparent 32%),
-    radial-gradient(circle at 86% 8%, rgba(255, 138, 61, 0.18), transparent 26%),
-    radial-gradient(circle at 50% 120%, rgba(124, 242, 255, 0.18), transparent 38%),
+    radial-gradient(circle at top left, rgba(255, 106, 31, 0.2), transparent 32%),
+    radial-gradient(circle at 86% 8%, rgba(255, 188, 98, 0.18), transparent 26%),
+    radial-gradient(circle at 50% 120%, rgba(255, 154, 61, 0.18), transparent 38%),
     linear-gradient(180deg, #061017 0%, #020507 55%, #010304 100%);
 }
 
@@ -43,8 +43,8 @@ body::before {
   inset: 0;
   pointer-events: none;
   background-image:
-    linear-gradient(rgba(124, 242, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(124, 242, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(rgba(255, 154, 61, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 154, 61, 0.04) 1px, transparent 1px),
     linear-gradient(rgba(255, 255, 255, 0.03) 50%, transparent 50%);
   background-size: 72px 72px, 72px 72px, 100% 6px;
   mask-image: radial-gradient(circle at center, black 60%, transparent 100%);
@@ -57,7 +57,7 @@ body::after {
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(120deg, transparent 0%, rgba(124, 242, 255, 0.08) 48%, transparent 52%),
+    linear-gradient(120deg, transparent 0%, rgba(255, 154, 61, 0.08) 48%, transparent 52%),
     linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.02), transparent);
   animation: sweep 14s linear infinite;
   opacity: 0.4;
@@ -76,7 +76,7 @@ select {
 }
 
 ::selection {
-  background: rgba(124, 242, 255, 0.28);
+  background: rgba(255, 154, 61, 0.3);
   color: #ffffff;
 }
 
